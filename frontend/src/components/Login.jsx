@@ -20,9 +20,12 @@ const Login = () => {
                 name, email,password
             });
             if(data.success){
-                navigate('/')
                 setUser(data.user)
-                setShowUserLogin(false);
+                
+                await axios.get('/api/user/is-auth')
+
+                navigate('/')
+                setShowUserLogin(false)
             }else{
                 toast.error(data.message)
             }
