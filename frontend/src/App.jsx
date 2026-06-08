@@ -44,7 +44,7 @@ const App = () => {
           <Route path='/products/:category/:id' element={<ProductDetails/>}/>
           <Route path='/cart' element={<Cart/>}/>
           <Route path='/add-address' element={<AddAddress/>}/>
-          <Route path='/myorders' element={<MyOrder/>}/>
+          <Route path='/my-orders' element={<MyOrder/>}/>
           <Route path='/loader' element={<Loading/>}/>
           <Route path='/seller' element={isSeller ? <SellerLayout/> : <SellerLogin/>}>
           <Route index element={isSeller ? <AddProduct/> : null}/>
