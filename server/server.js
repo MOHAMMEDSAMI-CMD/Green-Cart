@@ -20,9 +20,19 @@ const port = process.env.PORT || 4000;
  connectCloudinary()
 
 // Allow multiple origins
-const allowedOrigins = ['http://localhost:5173',
-    'https://green-cart-ecommerce-website.netlify.app/'
-]
+// const allowedOrigins = ['http://localhost:5173',
+//     'https://green-cart-ecommerce-website.netlify.app/'
+// ]
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://green-cart-ecommerce-website.netlify.app'
+];
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
 
 app.post('/stripe', express.raw({type: 'application/json'}),stripeWebhooks)
 
