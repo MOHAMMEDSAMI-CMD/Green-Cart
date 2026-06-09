@@ -10,9 +10,8 @@ const Home = () => {
     <div className='mt-10'>
       <MainBanner />
       <Categories />
-      <div className="mb-12 md:mb-16">
       <BestSeller />
-      </div>
+      <div className="h-12 md:h-16"></div>
       <BottomBanner />
       <NewsLetter />
     </div>
