@@ -7,24 +7,84 @@ import { useEffect } from 'react'
 import toast from 'react-hot-toast'
 const Navbar = () => {
     const [open, setOpen] = React.useState(false);
-    const { user, setUser, setShowUserLogin, navigate, setSearchQuery, searchQuery, getCartCount, axios } = useAppContext();
+    const { user, setUser, setShowUserLogin, navigate, setSearchQuery, searchQuery, getCartCount, axios, setCartItems } = useAppContext();
 
-    const logout = async () => {
-        try {
-            const { data } = await axios.get('/api/user/logout')
-            if (data.success) {
-                toast.success(data.message)
-                setUser(null);
-                navigate('/')
-            } else {
-                toast.error(data.message)
-            }
-        } catch (error) {
-            toast.error(error.message)
+    // const logout = async () => {
+    //     try {
+    //         const { data } = await axios.get('/api/user/logout')
+    //         if (data.success) {
+    //             toast.success(data.message)
+    //             setUser(null);
+    //             setCartItems({})   
+    //             navigate('/')
+    //         } else {
+    //             toast.error(data.message)
+    //         }
+    //     } catch (error) {
+    //         toast.error(error.message)
 
+    //     }
+    // }
+
+//     const logout = async () => {
+//     try {
+//         const { data } = await axios.get('/api/user/logout')
+
+//         if (data.success) {
+//             setUser(null)
+//             setCartItems({})
+//             navigate('/')
+//             toast.success("Logged Out")
+//         }
+
+//     } catch (error) {
+//         toast.error(error.message)
+//     }
+// }
+
+
+// const logout = async () => {
+//     try {
+//         console.log("LOGOUT CLICKED")
+
+//         const { data } = await axios.get('/api/user/logout')
+
+//         console.log("LOGOUT RESPONSE:", data)
+
+//         if (data.success) {
+//             setUser(null)
+//             setCartItems({})
+//             navigate('/')
+//             toast.success("Logged Out")
+//         }
+
+//     } catch (error) {
+//         console.log("LOGOUT ERROR:", error)
+//         toast.error(error.message)
+//     }
+// }
+
+const logout = async () => {
+    console.log("LOGOUT CLICKED")
+
+    try {
+        const { data } = await axios.get('/api/user/logout')
+
+        console.log("LOGOUT RESPONSE:", data)
+
+        if (data.success) {
+            setUser(null)
+            setCartItems({})
+            // navigate('/')
+              window.location.href = "/"
+            toast.success("Logged Out")
         }
-    }
 
+    } catch (error) {
+        console.log("LOGOUT ERROR:", error)
+        toast.error(error.message)
+    }
+}
     useEffect(() => {
         if (searchQuery.length > 0) {
             navigate("/products")

@@ -15,11 +15,18 @@ const Cart = () => {
 
     const getCart = () => {
         let tempArray = []
+
         for (const key in cartItems) {
             const product = products.find((item) => item._id === key)
-            product.quantity = cartItems[key]
-            tempArray.push(product)
+
+            if (product) {
+                tempArray.push({
+                    ...product,
+                    quantity: cartItems[key]
+                })
+            }
         }
+
         setCartArray(tempArray)
     }
 
@@ -86,11 +93,8 @@ const Cart = () => {
 
 
     }
-
     useEffect(() => {
-        if (products.length > 0 && cartItems) {
-            getCart()
-        }
+        getCart()
     }, [products, cartItems])
 
     useEffect(() => {

@@ -22,6 +22,7 @@ export const AppContextProvider = ({ children }) => {
 
     const [cartItems, setCartItems] = useState({})
     const [searchQuery, setSearchQuery] = useState({})
+    const [checkingAuth, setCheckingAuth] = useState(true)
 
     // Fetch Seller Status
     const fetchSeller = async () => {
@@ -46,23 +47,22 @@ export const AppContextProvider = ({ children }) => {
 
             console.log("AUTH RESPONSE:", data);
 
-
-
             if (data.success) {
                 setUser(data.user)
                 setCartItems(data.user.cartItems || {})
             } else {
                 setUser(null)
+                setCartItems({})
             }
 
         } catch (error) {
-            console.log("AUTH ERROR:", error.response?.data);
+            console.log("AUTH ERROR:", error)
             setUser(null)
+            setCartItems({})
+        } finally {
+            setCheckingAuth(false)
         }
     }
-
-
-
     //Fetch All Products
     const fetchProducts = async () => {
         try {
@@ -126,16 +126,19 @@ export const AppContextProvider = ({ children }) => {
     // Get Cart Total Amount 
     const getCartAmount = () => {
         let totalAmount = 0;
-        for (const items in cartItems) {
-            let itemInfo = products.find((product) => product._id === items);
-            if (cartItems[items] > 0) {
-                totalAmount += itemInfo.offerPrice * cartItems[items]
-            }
 
+        for (const items in cartItems) {
+            let itemInfo = products.find(
+                (product) => product._id === items
+            );
+
+            if (itemInfo && cartItems[items] > 0) {
+                totalAmount += itemInfo.offerPrice * cartItems[items];
+            }
         }
+
         return Math.floor(totalAmount * 100) / 100;
     }
-
     useEffect(() => {
         fetchUser()
         fetchSeller()
@@ -143,50 +146,36 @@ export const AppContextProvider = ({ children }) => {
     }, [])
 
     // Update Database Cart Items 
-    // useEffect(()=>{
-    //      const updateCart = async () =>{
-    //         try {
-    //             const {data} = await axios.post('/api/cart/update', {cartItems})
-    //             if(!data.success){
-    //                toast.error(data.message)
-    //             }
-    //         } catch (error) {
-    //             toast.error(error.message)
-    //         }
-    //      }
 
-    //      if(user){
-    //         updateCart()
-    //      }
-    // },[cartItems])
+    useEffect(() => {
 
-    // useEffect(() => {
+        const updateCart = async () => {
+            try {
 
-    //     const updateCart = async () => {
-    //         try {
-    //             // const { data } = await axios.post('/api/cart/update', { cartItems })
-    //             const { data } = await axios.post(
-    //                 '/api/cart/update',
-    //                 { cartItems },
-    //                 {
-    //                     withCredentials: true
-    //                 }
-    //             )
+                const { data } = await axios.post(
+                    '/api/cart/update',
+                    { cartItems },
+                    {
+                        withCredentials: true
+                    }
+                )
 
-    //             if (!data.success) {
-    //                 console.log("CART ERROR:", data.message)
-    //             }
+                if (!data.success) {
+                    console.log("CART ERROR:", data.message)
+                }
 
-    //         } catch (error) {
-    //             console.log("CART ERROR:", error.response?.data)
-    //         }
-    //     }
+            } catch (error) {
+                console.log("CART ERROR:", error.response?.data)
+            }
 
-    //     if (user && Object.keys(cartItems).length > 0) {
-    //         updateCart()
-    //     }
+        }
 
-    // }, [cartItems, user])
+
+        if (user && Object.keys(cartItems).length > 0) {
+            updateCart()
+        }
+
+    }, [cartItems, user])
 
     const value = {
         navigate, user, setUser, setIsSeller, isSeller, showUserLogin, setShowUserLogin, products, currency, addToCart,
