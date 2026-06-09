@@ -18,14 +18,15 @@ const Login = () => {
 
             const {data} = await axios.post(`/api/user/${state}`,{
                 name, email,password
-            });
+            },
+        {
+             withCredentials: true
+
+        });
             if(data.success){
                 setUser(data.user)
-                
-                await axios.get('/api/user/is-auth')
-
-                navigate('/')
                 setShowUserLogin(false)
+                navigate('/')
             }else{
                 toast.error(data.message)
             }
@@ -77,3 +78,5 @@ const Login = () => {
 }
 
 export default Login
+
+

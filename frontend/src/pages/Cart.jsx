@@ -34,10 +34,14 @@ const Cart = () => {
             } else{
                 toast.error(data.message)
             }
-        } catch (error) {
-            toast.error(error.message)
+        } 
+        // catch (error) {
+        //     toast.error(error.message)
             
-        }
+        // }
+        catch (error) {
+    console.log("ADDRESS ERROR:", error.response?.data)
+}
     }
 
     const placeOrder = async ()=>{
@@ -76,10 +80,14 @@ const Cart = () => {
                 }
 
             }
-        } catch (error) {
+        } 
+        catch (error) {
             toast.error(error.message)
+            console.log(error.response?.data)
             
         }
+
+      
     }
 
     useEffect(()=>{
