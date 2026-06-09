@@ -9,7 +9,6 @@ const Order = () => {
 
     const fetchOrders = async () => {
         try {
-            // const {data} = await axios.get('/api/order/seller')
             const { data } = await axios.get('/api/order/seller', {
                 withCredentials: true
             });
