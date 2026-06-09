@@ -25,13 +25,31 @@ export const register = async (req, res) => {
 
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-        res.cookie('token', token, {
-            httpOnly: true,  //Prevent JavaScript to access cookie
-            secure: process.env.NODE_ENV === 'production',  // Use secure cookies in production
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',  // CSRF protection
-            maxAge: 7 * 24 * 60 * 60 * 1000, // Cookie expiration time
-        })
+        // res.cookie('token', token, {
+        //     httpOnly: true,  //Prevent JavaScript to access cookie
+        //     secure: process.env.NODE_ENV === 'production',  // Use secure cookies in production
+        //     sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',  // CSRF protection
+        //     maxAge: 7 * 24 * 60 * 60 * 1000, // Cookie expiration time
+        // })
 
+        
+// res.cookie('token', token, {
+//     httpOnly: true,
+//     secure: true,
+//     sameSite: 'none',
+//     maxAge: 7 * 24 * 60 * 60 * 1000,
+// });
+
+
+res.cookie('token', token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'none',
+    path: '/',
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+});
+
+console.log("LOGIN COOKIE SET");
         return res.json({ success: true, user: { email: user.email, name: user.name } })
     } catch (error) {
         console.log(error.message);
@@ -60,12 +78,28 @@ export const login = async (req, res) => {
 
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-        res.cookie('token', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-        })
+        // res.cookie('token', token, {
+        //     httpOnly: true,
+        //     secure: process.env.NODE_ENV === 'production',
+        //     sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',
+        //     maxAge: 7 * 24 * 60 * 60 * 1000,
+        // })
+
+//         res.cookie('token', token, {
+//     httpOnly: true,
+//     secure: true,
+//     sameSite: 'none',
+//     maxAge: 7 * 24 * 60 * 60 * 1000
+// });
+
+res.cookie('token', token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'none',
+    path: '/',
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+});
+console.log("TOKEN CREATED:", token);
 
         return res.json({ success: true, user: { email: user.email, name: user.name}})
     } catch (error) {
@@ -120,3 +154,13 @@ export const logout = async (req,res)=>{
         res.json({success: false, message: error.message});
  }
 }
+
+
+
+
+
+
+
+
+
+

@@ -27,17 +27,22 @@ const allowedOrigins = [
   'https://green-cart-ecommerce-website.netlify.app'
 ];
 
-// app.use(cors({
-//   origin: allowedOrigins,
-//   credentials: true
-// }));
+
 
 app.post('/stripe', express.raw({type: 'application/json'}),stripeWebhooks)
 
 // Middleware configuration
+
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://green-cart-ecommerce-website.netlify.app'
+  ],
+  credentials: true
+}));
+
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors({origin: allowedOrigins, credentials : true}));
 
 app.get('/', (req,res) => res.send("API is Working"));
 app.use('/api/user', userRouter)
