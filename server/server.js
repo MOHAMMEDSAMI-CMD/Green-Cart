@@ -16,8 +16,8 @@ import { stripeWebhooks } from './controllers/orderController.js';
 const app = express();
 const port = process.env.PORT || 4000;
 
- connectDB()
- connectCloudinary()
+connectDB()
+connectCloudinary()
 
 // Allow multiple origins
 
@@ -29,7 +29,7 @@ const allowedOrigins = [
 
 
 
-app.post('/stripe', express.raw({type: 'application/json'}),stripeWebhooks)
+app.post('/stripe', express.raw({ type: 'application/json' }), stripeWebhooks)
 
 // Middleware configuration
 
@@ -44,7 +44,7 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
-app.get('/', (req,res) => res.send("API is Working"));
+app.get('/', (req, res) => res.send("API is Working"));
 app.use('/api/user', userRouter)
 app.use('/api/seller', sellerRouter)
 app.use('/api/product', productRouter)
@@ -52,9 +52,9 @@ app.use('/api/cart', cartRouter)
 app.use('/api/address', addressRouter)
 app.use('/api/order', orderRouter)
 
-app.listen(port, ()=>{
-    console.log(`Server is running on http://localhost:${port}`);
-    
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+
 })
 
 
