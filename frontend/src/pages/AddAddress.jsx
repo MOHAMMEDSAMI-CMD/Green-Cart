@@ -7,7 +7,7 @@ import toast from 'react-hot-toast'
 
 // Input Field Component
 const InputField = ({ type, placeholder, name, address, handleChange }) => (
-    
+
     <input className='w-full px-2.5 border border-gray-500/30 rounded outline-none text-gray-500 focus:border-primary transition'
         type={type}
         placeholder={placeholder}
@@ -20,7 +20,7 @@ const InputField = ({ type, placeholder, name, address, handleChange }) => (
 
 const AddAddress = () => {
 
-    const {axios, user, navigate} = useAppContext();
+    const { axios, user, navigate } = useAppContext();
 
     const [address, setAddress] = useState({
         firstName: '',
@@ -34,29 +34,29 @@ const AddAddress = () => {
         phone: '',
     })
 
-    const handleChange = (e)=>{
-        const {name, value} = e.target;
+    const handleChange = (e) => {
+        const { name, value } = e.target;
 
-        setAddress((prevAddress)=>({
-          ...prevAddress,
-          [name]: value,
+        setAddress((prevAddress) => ({
+            ...prevAddress,
+            [name]: value,
         }))
     }
 
     const onSubmitHandler = async (e) => {
         e.preventDefault();
         try {
-            const {data} = await axios.post('/api/address/add', {address});
+            const { data } = await axios.post('/api/address/add', { address });
 
-            if(data.success){
+            if (data.success) {
                 toast.success(data.message)
                 navigate('/cart')
-            }else{
+            } else {
                 toast.error(data.message)
             }
-        } catch (error){
+        } catch (error) {
             toast.error(error.message)
-            
+
         }
     }
 
@@ -75,25 +75,25 @@ const AddAddress = () => {
                             <InputField handleChange={handleChange} address={address} name='lastName' type="text" placeholder="Last Name" />
                         </div>
 
-                         <InputField handleChange={handleChange} address={address} name='email' type="email" placeholder="Email address" />
-                          <InputField handleChange={handleChange} address={address} name='street' type="text" placeholder="Street" />
+                        <InputField handleChange={handleChange} address={address} name='email' type="email" placeholder="Email address" />
+                        <InputField handleChange={handleChange} address={address} name='street' type="text" placeholder="Street" />
 
-                          <div className='grid grid-cols-2 gap-4'>
-                             <InputField handleChange={handleChange} address={address} name='city' type="text" placeholder="City" />
-                              {/* <InputField handleChange={handleChange} address={address} name='' state="text" placeholder="State" /> */}
-                              <InputField  handleChange={handleChange}address={address}name='state'type="text" placeholder="State"/>
-                          </div>
+                        <div className='grid grid-cols-2 gap-4'>
+                            <InputField handleChange={handleChange} address={address} name='city' type="text" placeholder="City" />
+                            {/* <InputField handleChange={handleChange} address={address} name='' state="text" placeholder="State" /> */}
+                            <InputField handleChange={handleChange} address={address} name='state' type="text" placeholder="State" />
+                        </div>
 
-                          <div className='grid grid-cols-2 gap-4'>
-                             <InputField handleChange={handleChange} address={address} name='zipcode' type="number" placeholder="Zip code" />
-                              <InputField handleChange={handleChange} address={address} name='country' type="text" placeholder="Country" />
-                          </div>
+                        <div className='grid grid-cols-2 gap-4'>
+                            <InputField handleChange={handleChange} address={address} name='zipcode' type="number" placeholder="Zip code" />
+                            <InputField handleChange={handleChange} address={address} name='country' type="text" placeholder="Country" />
+                        </div>
 
-                              <InputField handleChange={handleChange} address={address} name='phone' type="text" placeholder="Phone" />
+                        <InputField handleChange={handleChange} address={address} name='phone' type="text" placeholder="Phone" />
 
-                              <button className='w-full mt-6 bg-primary text-white py-3 hover:bg-primary-dull transition cursor-pointer uppercase '>
-                                Save address
-                              </button>
+                        <button className='w-full mt-6 bg-primary text-white py-3 hover:bg-primary-dull transition cursor-pointer uppercase '>
+                            Save address
+                        </button>
 
 
                     </form>

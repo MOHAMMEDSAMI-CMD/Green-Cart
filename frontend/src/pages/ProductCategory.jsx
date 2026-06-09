@@ -10,12 +10,12 @@ const ProductCategory = () => {
   const { products } = useAppContext();
   const { category } = useParams();
 
-  
+
   const searchCategory = categories.find(
     (item) => item.path?.toLowerCase() === category?.toLowerCase()
   );
 
-  
+
   const filteredProducts = products.filter(
     (product) =>
       (product.category || "").toLowerCase() ===

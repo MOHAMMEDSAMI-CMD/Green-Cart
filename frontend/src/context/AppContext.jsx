@@ -24,19 +24,6 @@ export const AppContextProvider = ({ children }) => {
     const [searchQuery, setSearchQuery] = useState({})
 
     // Fetch Seller Status
-    // const fetchSeller = async ()=>{
-    //     try {
-    //         const {data} = await axios.get('/api/seller/is-auth');
-    //         if(data.success){
-    //             setIsSeller(true)
-    //         }else{
-    //             setIsSeller(false)
-    //         }
-    //     } catch (error) {
-    //         setIsSeller(false)
-    //     }
-    // }
-
     const fetchSeller = async () => {
         try {
             const { data } = await axios.get('/api/seller/is-auth');
@@ -53,28 +40,13 @@ export const AppContextProvider = ({ children }) => {
 
     // Fetch User Auth Status , User Data and Cart Items
 
-    // const fetchUser = async ()=>{
-    //     try {
-    //         const {data} = await axios.get('/api/user/is-auth');
-    //         if(data.success){
-    //             setUser(data.user)
-    //             setCartItems(data.user.cartItems)
-    //         }
-    //     } catch (error) {
-    //         setUser(null)
-    //     }
-    // }
-
     const fetchUser = async () => {
         try {
             const { data } = await axios.get('/api/user/is-auth');
 
             console.log("AUTH RESPONSE:", data);
 
-            // if(data.success){
-            //     setUser(data.user)
-            //     setCartItems(data.user.cartItems)
-            // }
+
 
             if (data.success) {
                 setUser(data.user)
