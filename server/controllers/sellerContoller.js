@@ -13,7 +13,7 @@ export const sellerLogin = async (req, res) => {
         res.cookie('sellerToken', token, {
             httpOnly: true,
             secure: true,
-            sameSite: none,
+            sameSite: "none",
             path: "/",
             maxAge: 7 * 24 * 60 * 60 * 1000,
         });
@@ -48,7 +48,7 @@ export const sellerLogout = async (req,res)=>{
     res.clearCookie('sellerToken',{
         httpOnly: true,
         secure: true,
-        sameSite: none,
+        sameSite: "none",
         path: "/"
     });
     return res.json({success: true, message: "Logged Out"})
