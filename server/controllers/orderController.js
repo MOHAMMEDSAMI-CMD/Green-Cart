@@ -7,7 +7,9 @@ import User from "../models/User.js"
 // Place Order COD : /api/order/cod
 export const placeOrderCOD = async(req, res)=>{
     try {
-        const { userId, items, address } = req.body;
+        const {  items, address } = req.body;
+        const userId = req.userId;
+
         if(!address || items.length === 0){
             return res.json({success: false, message: "Invalid data"})
         }
@@ -40,7 +42,8 @@ export const placeOrderCOD = async(req, res)=>{
 
 export const placeOrderStripe = async(req, res)=>{
     try {
-        const { userId, items, address } = req.body;
+        const {  items, address } = req.body;
+        const userId = req.userId;
         const {origin} = req.headers; 
 
         if(!address || items.length === 0){
@@ -143,7 +146,7 @@ export const stripeWebhooks = async(request,response)=>{
             payment_intent: paymentIntentId,
         });
 
-        const {orderId, paymentId} = session.data[0].metadata;
+        const {orderId, userId} = session.data[0].metadata;
 
         // Mark Payment as Paid
         await Order.findByIdAndUpdate(orderId, {isPaid: true})
