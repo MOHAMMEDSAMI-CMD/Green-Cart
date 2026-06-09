@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 
 
 
-// Rgister User : /api
+// Rgister User : /api/ujser/register
 export const register = async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -31,10 +31,9 @@ export const register = async (req, res) => {
             httpOnly: true,
             secure: true,
             sameSite: "none",
-            path: '/',
+            path: "/",
             maxAge: 7 * 24 * 60 * 60 * 1000,
         });
-
         console.log("LOGIN COOKIE SET");
         return res.json({ success: true, user: { email: user.email, name: user.name } })
     } catch (error) {
@@ -65,15 +64,13 @@ export const login = async (req, res) => {
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
 
-
         res.cookie('token', token, {
             httpOnly: true,
             secure: true,
             sameSite: "none",
-            path: '/',
+            path: "/",
             maxAge: 7 * 24 * 60 * 60 * 1000,
         });
-        console.log("TOKEN CREATED:", token);
 
         return res.json({ success: true, user: { email: user.email, name: user.name } })
     } catch (error) {
@@ -115,26 +112,32 @@ export const isAuth = async (req, res) => {
 
 // Logout User : /api/user/logout
 
+
+
 export const logout = async (req, res) => {
     try {
-        res.clearCookie('token', {
+
+        console.log("LOGOUT COOKIE BEFORE:", req.cookies);
+
+        res.cookie("token", null, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',
+            expires: new Date(0),
+            path: "/",
+            sameSite: "none",
+            secure: true,
         });
-        return res.json({ success: true, message: "Logged Out" })
+
+        console.log("LOGOUT COOKIE CLEARED");
+
+        return res.json({
+            success: true,
+            message: "Logged Out"
+        });
+
     } catch (error) {
-        console.log(error.message);
-        res.json({ success: false, message: error.message });
+        return res.json({
+            success: false,
+            message: error.message
+        });
     }
 }
-
-
-
-
-
-
-
-
-
-

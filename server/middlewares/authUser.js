@@ -8,8 +8,6 @@ const authUser = async (req, res, next) => {
 
     const token = req.cookies.token;
 
-    console.log("TOKEN:", token);
-
     if (!token) {
         return res.json({
             success: false,
@@ -19,12 +17,11 @@ const authUser = async (req, res, next) => {
 
     try {
         const tokenDecode = jwt.verify(token, process.env.JWT_SECRET);
-
         req.userId = tokenDecode.id;
-
         next();
 
     } catch (error) {
+        console.log("JWT ERROR:", error.message);
         return res.json({
             success: false,
             message: error.message
